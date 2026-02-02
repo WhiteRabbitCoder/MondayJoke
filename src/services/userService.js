@@ -1,5 +1,5 @@
-﻿import {API_URLS} from "../utils/constants";
-import {getToken} from "./authService";
+﻿import {API_URLS} from "../utils/constants.js";
+import {getToken} from "./authService.js";
 
 class UserService {
 
