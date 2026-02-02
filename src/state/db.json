@@ -1,5 +1,56 @@
 {
-  "users": [],
-  "books": [],
-  "orders": []
+  "users": [
+    {
+      "id": "1cbd",
+      "name": "Tester 1770000949586",
+      "email": "test_1770000949586@scriptstore.com",
+      "password": "password123",
+      "role": "client",
+      "status": "annulled",
+      "createdAt": "2026-02-02T02:55:49.591Z",
+      "updatedAt": "2026-02-02T02:55:49.658Z"
+    }
+  ],
+  "books": [
+    {
+      "id": "bb58",
+      "title": "Libro Test Automático",
+      "author": "Bot",
+      "price": 15.5,
+      "stock": 10,
+      "status": "active",
+      "createdAt": "2026-02-02T02:55:49.605Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "5c76",
+      "userId": "1cbd",
+      "items": [
+        {
+          "id": "bb58",
+          "title": "Libro Test Automático",
+          "author": "Bot",
+          "price": 15.5,
+          "stock": 10,
+          "status": "active",
+          "createdAt": "2026-02-02T02:55:49.605Z",
+          "bookId": "bb58",
+          "quantity": 2
+        }
+      ],
+      "summary": {
+        "itemCount": 1,
+        "subtotal": 31,
+        "discountPercent": 0,
+        "discountAmount": 0,
+        "tax": 0,
+        "total": 31,
+        "profit": null
+      },
+      "status": "pending",
+      "createdAt": "2026-02-02T02:55:49.617Z",
+      "updatedAt": "2026-02-02T02:55:49.617Z"
+    }
+  ]
 }

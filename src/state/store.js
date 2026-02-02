@@ -1,6 +1,4 @@
-﻿/* src/state/store.js */
-
-/**
+﻿/**
  * Global store to manage application state
  * Pattern: Observer/Publisher-Subscriber
  */
@@ -68,8 +66,14 @@ class Store {
 
         if (existingItem) {
             existingItem.quantity += 1;
+            // CORRECCIÓN: Autocompletar bookId si venía de un estado antiguo inválido
+            if (!existingItem.bookId) {
+                existingItem.bookId = existingItem.id;
+            }
         } else {
-            this.state.cart.push({ ...book, quantity: 1 });
+            // CORRECCIÓN PRINCIPAL: Mapear 'id' a 'bookId' explícitamente
+            // Esto satisface el requisito de validateItems en orderHelper.js
+            this.state.cart.push({ ...book, bookId: book.id, quantity: 1 });
         }
 
         this.setState({ cart: this.state.cart });
