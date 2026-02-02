@@ -3,91 +3,62 @@ import { store } from './src/state/store.js';
 import userService from './src/services/userService.js';
 import { initRouter, addRoute } from './src/router/router.js';
 
-// --- Vistas Temporales (Placeholders) ---
+// Import Views
+import { HomeView } from './src/views/HomeView.js';
+import { LoginView } from './src/views/LoginView.js';
+import { RegisterView } from './src/views/RegisterView.js';
+import { AdminStockView } from './src/views/AdminStockView.js';
+import { AdminUsersView } from './src/views/AdminUsersView.js';
+import { StoreView } from './src/views/StoreView.js';
+import { UserOrdersView } from './src/views/UserOrdersView.js';
 
-const HomeView = async () => `
-    <div class="view-home">
-        <h1>Bienvenido a ScriptStore</h1>
-        <p>Tu librería de confianza.</p>
-        <div>
-            <a href="#/login">Iniciar Sesión</a> | 
-            <a href="#/register">Registrarse</a> |
-            <a href="#/admin/stock">Gestión Stock (Admin)</a>
-        </div>
-    </div>
-`;
-
-const LoginView = async () => `
-    <div class="view-login">
-        <h1>Iniciar Sesión</h1>
-        <p>Formulario de login aquí...</p>
-    </div>
-`;
-
-const RegisterView = async () => `
-    <div class="view-register">
-        <h1>Registro de Cliente</h1>
-        <p>Formulario de registro aquí...</p>
-    </div>
-`;
-
-// --- Vistas de Administrador ---
-
-const CreateAdminView = async () => `
-    <div class="view-admin-create">
-        <h1 style="color: darkred;">Panel Admin: Crear Administrador</h1>
-        <p>Solo un admin puede ver esto.</p>
-        <form id="create-admin-form">
-            <!-- Inputs placeholder -->
-            <input type="email" placeholder="Email nuevo admin" />
-            <button>Crear Admin</button>
-        </form>
-    </div>
-`;
-
-const AddStockView = async () => `
-    <div class="view-admin-stock">
-        <h1 style="color: darkred;">Panel Admin: Gestión de Stock</h1>
-        <p>Añadir nuevos libros al inventario.</p>
-    </div>
-`;
-
-// --- Inicialización de la Aplicación ---
+// --- App Initialization ---
 
 const initApp = async () => {
     console.log('Iniciando App...');
 
-    // 1. Restaurar Sesión
-    // Intentamos obtener el usuario actual si existe un token
+    // 1. Restore Session
     const currentUser = await userService.getCurrentUser();
     if (currentUser) {
         store.setUser(currentUser);
-        console.log(`Sesión restaurada como: ${currentUser.role}`);
     } else {
         store.logout();
     }
 
-    // 2. Definición de Rutas
+    // 2. Define Routes
+    // Public (or semi-public)
+    addRoute('#/', HomeView, { requiresAuth: true }); // Dashboard requires auth now
 
-    // Públicas
-    addRoute('#/', HomeView);
-
-    // Solo para usuarios NO logueados
+    // Auth flows (Public Only)
     addRoute('#/login', LoginView, { publicOnly: true });
     addRoute('#/register', RegisterView, { publicOnly: true });
 
-    // Rutas Protegidas (Requieren ser Administrador)
-    addRoute('#/admin/create-admin', CreateAdminView, {
+    // Admin Routes
+    addRoute('#/admin', AdminStockView, { // Alias for stock
         requiresAuth: true,
         allowedRoles: ['admin']
     });
 
-    addRoute('#/admin/stock', AddStockView, {
+    addRoute('#/admin/stock', AdminStockView, {
         requiresAuth: true,
         allowedRoles: ['admin']
     });
 
-    // 3. Arrancar Router
+    addRoute('#/users', AdminUsersView, {
+        requiresAuth: true,
+        allowedRoles: ['admin']
+    });
+
+    // Client/Shared Routes
+    addRoute('#/books', StoreView, { // Replaced Settings with Store as requested
+        requiresAuth: true
+    });
+
+    addRoute('#/orders', UserOrdersView, {
+        requiresAuth: true
+    });
+
+    // 3. Start Router
     initRouter();
 };
 

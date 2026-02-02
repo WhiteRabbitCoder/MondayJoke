@@ -1,56 +1,138 @@
 {
   "users": [
     {
-      "id": "1cbd",
-      "name": "Tester 1770000949586",
-      "email": "test_1770000949586@scriptstore.com",
-      "password": "password123",
+      "id": "028a",
+      "email": "angelogaviriam@gmail.com",
+      "password": "Tonny.1520!",
+      "firstName": "Angelo Gaviria",
       "role": "client",
-      "status": "annulled",
-      "createdAt": "2026-02-02T02:55:49.591Z",
-      "updatedAt": "2026-02-02T02:55:49.658Z"
+      "status": "active",
+      "createdAt": "2026-02-02T04:39:46.363Z"
+    },
+    {
+      "id": "admin-1",
+      "email": "admin@libreria.com",
+      "password": "admin",
+      "firstName": "Administrador Sistema",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2024-01-01T00:00:00.000Z"
     }
   ],
   "books": [
     {
-      "id": "bb58",
-      "title": "Libro Test Automático",
-      "author": "Bot",
-      "price": 15.5,
-      "stock": 10,
+      "id": "b-101",
+      "title": "Cien años de soledad",
+      "author": "Gabriel García Márquez",
+      "price": 25.5,
+      "stock": 11,
+      "isbn": "978-0307474728",
+      "description": "La historia de la familia Buendía en el pueblo ficticio de Macondo.",
       "status": "active",
-      "createdAt": "2026-02-02T02:55:49.605Z"
+      "createdAt": "2024-01-10T10:00:00.000Z",
+      "updatedAt": "2026-02-02T05:52:26.900Z"
+    },
+    {
+      "id": "b-102",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "price": 45,
+      "stock": 5,
+      "isbn": "978-0132350884",
+      "description": "Un manual de estilo de código para desarrollo ágil de software.",
+      "status": "active",
+      "createdAt": "2024-01-12T14:30:00.000Z"
+    },
+    {
+      "id": "b-103",
+      "title": "El Hobbit",
+      "author": "J.R.R. Tolkien",
+      "price": 18.9,
+      "stock": 20,
+      "isbn": "978-0547928227",
+      "description": "Preludio a la trilogía de El Señor de los Anillos.",
+      "status": "active",
+      "createdAt": "2024-02-01T09:15:00.000Z"
+    },
+    {
+      "id": "b-104",
+      "title": "1984",
+      "author": "George Orwell",
+      "price": 12,
+      "stock": 50,
+      "isbn": "978-0451524935",
+      "description": "Una novela distópica clásica sobre el totalitarismo.",
+      "status": "active",
+      "createdAt": "2024-02-05T11:20:00.000Z"
+    },
+    {
+      "id": "b-105",
+      "title": "Don Quijote de la Mancha",
+      "author": "Miguel de Cervantes",
+      "price": 30,
+      "stock": 2,
+      "isbn": "978-0060934347",
+      "description": "Las aventuras de un noble hidalgo que lee demasiados romances caballerescos.",
+      "status": "active",
+      "createdAt": "2024-03-01T08:00:00.000Z"
+    },
+    {
+      "id": "b-106",
+      "title": "JavaScript: The Good Parts",
+      "author": "Douglas Crockford",
+      "price": 28.5,
+      "stock": 8,
+      "isbn": "978-0596517748",
+      "description": "Una inmersión profunda en las mejores características de JavaScript.",
+      "status": "active",
+      "createdAt": "2024-03-10T16:45:00.000Z"
     }
   ],
   "orders": [
     {
-      "id": "5c76",
-      "userId": "1cbd",
+      "id": "ddd3",
+      "userId": "028a",
       "items": [
         {
-          "id": "bb58",
-          "title": "Libro Test Automático",
-          "author": "Bot",
-          "price": 15.5,
-          "stock": 10,
+          "id": "b-102",
+          "title": "Clean Code",
+          "author": "Robert C. Martin",
+          "price": 45,
+          "stock": 5,
+          "isbn": "978-0132350884",
+          "description": "Un manual de estilo de código para desarrollo ágil de software.",
           "status": "active",
-          "createdAt": "2026-02-02T02:55:49.605Z",
-          "bookId": "bb58",
+          "createdAt": "2024-01-12T14:30:00.000Z",
+          "bookId": "b-102",
           "quantity": 2
+        },
+        {
+          "id": "b-101",
+          "title": "Cien años de soledad",
+          "author": "Gabriel García Márquez",
+          "price": 25.5,
+          "stock": 11,
+          "isbn": "978-0307474728",
+          "description": "La historia de la familia Buendía en el pueblo ficticio de Macondo.",
+          "status": "active",
+          "createdAt": "2024-01-10T10:00:00.000Z",
+          "updatedAt": "2026-02-02T05:52:26.900Z",
+          "bookId": "b-101",
+          "quantity": 1
         }
       ],
       "summary": {
-        "itemCount": 1,
-        "subtotal": 31,
+        "itemCount": 2,
+        "subtotal": 115.5,
         "discountPercent": 0,
         "discountAmount": 0,
         "tax": 0,
-        "total": 31,
+        "total": 115.5,
         "profit": null
       },
-      "status": "pending",
-      "createdAt": "2026-02-02T02:55:49.617Z",
-      "updatedAt": "2026-02-02T02:55:49.617Z"
+      "status": "paid",
+      "createdAt": "2026-02-02T05:52:53.030Z",
+      "updatedAt": "2026-02-02T05:52:59.029Z"
     }
   ]
 }
